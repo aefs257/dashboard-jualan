@@ -3,7 +3,7 @@
 Dashboard penjualan berbasis browser: omzet, pesanan, produk, pelanggan, target bulanan,
 ekspor Excel, serta invoice/kuitansi/struk (PDF & PNG).
 
-Alamat: **https://aefs257.github.io/dashboard-jualan/**
+Alamat: **https://app.maepmalop-photobooth.biz.id/**
 
 ![Tampilan dashboard](preview.png)
 
@@ -22,8 +22,7 @@ Alamat: **https://aefs257.github.io/dashboard-jualan/**
 2. **Settings → Pages → Build and deployment**: *Deploy from a branch*, branch `main`, folder `/ (root)`, **Save**.
 3. Setelah 1–2 menit, dashboard tersedia di https://aefs257.github.io/dashboard-jualan/
 
-### Domain sendiri (opsional, nanti)
+### Domain
 
-Setelah membeli domain (misalnya `sr12bekasi.id`):
-1. Di pengelola DNS domain itu, tambahkan record `CNAME` · host `app` · target `aefs257.github.io`.
-2. **Settings → Pages → Custom domain**: isi `app.sr12bekasi.id`, **Save**, lalu centang **Enforce HTTPS**.
+Domain `app.maepmalop-photobooth.biz.id` diatur lewat file `CNAME` dan record DNS
+`CNAME app → aefs257.github.io` di Domain Murah. Centang **Enforce HTTPS** di Settings → Pages.
