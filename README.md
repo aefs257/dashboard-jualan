@@ -7,6 +7,16 @@ Alamat: **https://app.maepmalop-photobooth.biz.id/**
 
 ![Tampilan dashboard](preview.png)
 
+## Halaman
+
+| Alamat | Isi |
+|---|---|
+| `/` | Dashboard milik toko (data asli di browser) |
+| `/?demo` atau `/demo/` | Demo untuk calon pembeli; data contoh di-reset setiap dibuka, terpisah dari data asli |
+| `/promo/` | Halaman promosi & harga. Isi nomor WhatsApp di konstanta `WA` di bagian bawah `promo/index.html` |
+
+Pengaturan toko (tombol ⚙): nama toko, logo (tampil juga di invoice, kuitansi, struk) dan 8 warna aksen.
+
 ## Cara kerja
 
 - Satu file `index.html`, tanpa server dan tanpa build.

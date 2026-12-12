@@ -33,7 +33,7 @@ button{cursor:pointer}
 header{display:flex;align-items:center;gap:16px;margin-bottom:22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;white-space:nowrap}
 .brand-logo{width:36px;height:36px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
-.brand input{border:0;background:transparent;font-weight:600;width:14ch;padding:4px;border-radius:6px}
+.brand input{border:0;background:transparent;font-weight:600;max-width:40vw;padding:4px;border-radius:6px}
 .brand input:hover{background:var(--card)}
 nav{margin:0 auto;display:flex;gap:2px;background:var(--card);padding:5px;border-radius:999px;overflow-x:auto;scrollbar-width:none}
 nav button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:6px}
@@ -42,6 +42,16 @@ nav button[aria-current="page"]{background:var(--ink);color:var(--bg)}
 .count{font-size:11px;background:var(--card2);color:var(--ink);border-radius:999px;padding:1px 7px;font-weight:600}
 nav button[aria-current="page"] .count{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
 .head-r{display:flex;gap:8px;align-items:center}
+.circle.btnc{cursor:pointer;color:var(--ink)}
+.brand-logo.has-img{background:#fff!important;padding:3px;overflow:hidden}
+.brand-logo img{width:100%;height:100%;object-fit:contain;border-radius:7px}
+div.f{display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--mute);font-weight:500}
+.sw-row{display:flex;flex-wrap:wrap;gap:10px}
+#set_acc .sw{flex:none;padding:0;min-width:0;width:34px;height:34px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 10px -4px rgba(0,0,0,.4);cursor:pointer}
+#set_acc .sw[aria-pressed="true"]{outline:3px solid var(--s1);outline-offset:2px}
+.logo-box{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo-prev{width:64px;height:64px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;color:#999;font-size:11px;text-align:center}
+.logo-prev img{max-width:100%;max-height:100%}
 .circle{width:40px;height:40px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;font-weight:600;font-size:12px}
 
 /* Sidebar */
@@ -289,7 +299,7 @@ th{border-bottom-color:var(--line)}
       <button data-view="products">Produk</button>
       <button data-view="customers">Pelanggan</button>
     </nav>
-    <div class="head-r"><span class="circle" id="avatar" aria-hidden="true">TS</span></div>
+    <div class="head-r"><button class="circle btnc" id="setBtn" aria-label="Pengaturan toko" title="Pengaturan toko"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><span class="circle" id="avatar" aria-hidden="true">TS</span></div>
   </header>
 
   <aside class="side" aria-label="Aksi cepat">
@@ -307,7 +317,7 @@ th{border-bottom-color:var(--line)}
       <span class="pill"><span class="dot"></span><span id="todayPill">0 pesanan hari ini</span></span>
     </div>
     <div class="notice" id="demoNotice" hidden>
-      <span>Ini <b>data contoh</b> supaya dashboard langsung terisi. Hapus kalau mau mulai mencatat penjualan sendiri.</span>
+      <span id="demoText">Ini <b>data contoh</b> supaya dashboard langsung terisi. Atur nama, logo dan warna tokomu lewat tombol ⚙ di kanan atas, lalu hapus data contoh untuk mulai mencatat penjualan sendiri.</span>
       <button class="btn ghost danger" id="clearDemo">Hapus data contoh</button>
     </div>
     <div class="toolbar">
@@ -411,6 +421,23 @@ th{border-bottom-color:var(--line)}
   </form>
 </dialog>
 
+<dialog id="setDlg" aria-labelledby="setH">
+  <form method="dialog" class="dlg" id="setForm">
+    <h2 id="setH">Pengaturan toko</h2>
+    <div class="form-grid" style="grid-template-columns:1fr">
+      <label class="f">Nama toko<input id="set_store" maxlength="60" required></label>
+      <div class="f"><span>Logo toko</span>
+        <div class="logo-box"><div class="logo-prev" id="set_logoPrev">Belum ada logo</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" id="set_logoPick">Pilih gambar</button><button type="button" class="btn ghost danger" id="set_logoDel">Hapus logo</button></div>
+          <input type="file" id="set_logoFile" accept="image/*" hidden></div>
+        <small class="muted">Tampil di pojok kiri atas dan di invoice, kuitansi, serta struk.</small></div>
+      <div class="f"><span>Warna aksen</span><div class="sw-row" id="set_acc" role="group" aria-label="Warna aksen"></div>
+        <small class="muted">Dipakai untuk tombol, menu aktif, dan kotak total di dokumen.</small></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn ghost" id="setCancel">Batal</button><button class="btn dark" id="setSave" value="ok">Simpan</button></div>
+  </form>
+</dialog>
+
 <dialog id="invDlg" aria-labelledby="invH">
   <div class="dlg">
     <div class="card-head" style="margin-bottom:14px"><div><h2 id="invH" style="margin:0;font-size:18px">Invoice &amp; kuitansi</h2><div class="muted" id="invTitle" style="font-size:13px"></div></div><button class="icon-btn" id="invClose" aria-label="Tutup" style="font-size:18px">✕</button></div>
@@ -445,7 +472,8 @@ th{border-bottom-color:var(--line)}
 
 <script>
 "use strict";
-const KEY = "dashboard-jualan-v1";
+const DEMO = new URLSearchParams(location.search).has("demo");
+const KEY = DEMO ? "dashboard-jualan-demo-v1" : "dashboard-jualan-v1";
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const BULAN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
@@ -498,7 +526,7 @@ function seed(){
   return {store:"Toko Saya", target:45000000, products, orders, demo:true, inv:{addr:"Jl. Contoh Raya No. 12, Bandung", phone:"0812-3456-7890", pay:"Transfer BCA 1234567890 a.n. Toko Saya\nQRIS tersedia di kasir", city:"Bandung", signer:"Toko Saya"}};
 }
 function blank(){ return {store:"Toko Saya", target:30000000, products:[], orders:[], demo:false}; }
-function load(){ try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.orders)) return d; } catch(e){} return seed(); }
+function load(){ if (DEMO) return seed(); try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.orders)) return d; } catch(e){} return seed(); }
 let db = load();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){ alert("Penyimpanan browser penuh. Ekspor Excel lalu hapus data lama."); } }
 save();
@@ -583,7 +611,7 @@ function renderDash(){
   renderRecent();
   const todayN = db.orders.filter(o => o.d === TODAY && valid(o)).length;
   $("#todayPill").textContent = `${fmt(todayN)} pesanan hari ini`;
-  $("#demoNotice").hidden = !db.demo;
+  $("#demoNotice").hidden = !db.demo && !DEMO;
 }
 
 function renderGauge(P, cur){
@@ -729,10 +757,52 @@ function fillMonthSelects(){
   $("#oMonth").innerHTML = `<option value="all">Semua bulan</option>` + ms.map(m => `<option value="${m}">${monthLabel(m)}</option>`).join("");
   $("#oMonth").value = ms.includes(ov) ? ov : "all";
 }
+/* ---------- Branding: logo & accent ---------- */
+const ACCENTS = {hitam:null, biru:["#4f8ff7","#1d4ed8","#1e3a8a"], hijau:["#34c46a","#15803d","#14532d"], teal:["#2cc4b4","#0f766e","#134e4a"],
+  ungu:["#b072f5","#7e22ce","#4c1d95"], merah:["#f4607c","#be123c","#881337"], oranye:["#fb9a4e","#ea580c","#9a3412"], coklat:["#c08a5a","#8a5a2b","#5b3a1a"]};
+const ACC_LABEL = {hitam:"Hitam", biru:"Biru", hijau:"Hijau", teal:"Toska", ungu:"Ungu", merah:"Merah", oranye:"Oranye", coklat:"Cokelat"};
+const accDoc = () => (ACCENTS[db.accent] || [])[2] || INK;
+const LOGO_IMG = new Image();
+LOGO_IMG.onload = () => { if ($("#invDlg").open) renderInvoicePreview(); };
+let logoSrc = "";
+function applyBrand(){
+  const a = ACCENTS[db.accent], r = document.documentElement.style;
+  if (a) { r.setProperty("--bubble-ink", `linear-gradient(180deg,${a[0]} 0%,${a[1]} 55%,${a[2]} 100%)`); r.setProperty("--bubble-ink-c", "#fff"); }
+  else { r.removeProperty("--bubble-ink"); r.removeProperty("--bubble-ink-c"); }
+  const src = db.logo && db.logo.src || "";
+  if (src !== logoSrc) { logoSrc = src; if (src) LOGO_IMG.src = src; else LOGO_IMG.removeAttribute("src"); }
+}
+function keepBrand(nd, old){ for (const k of ["logo","accent"]) if (old[k]) nd[k] = old[k];
+  if (old.store && old.store !== "Toko Saya") nd.store = old.store; if (old.inv && !old.demo) nd.inv = old.inv; return nd; }
+function logoFit(maxW, maxH){ const L = db.logo; if (!L || !LOGO_IMG.complete || !LOGO_IMG.naturalWidth) return null; const k = Math.min(maxW/L.w, maxH/L.h); return {w: L.w*k, h: L.h*k}; }
+async function fileToLogo(file){
+  const url = URL.createObjectURL(file);
+  try { const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, 320 / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round(im.naturalWidth*k)), h = Math.max(1, Math.round(im.naturalHeight*k));
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const g = cv.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(im, 0, 0, w, h);
+    return {src: cv.toDataURL("image/jpeg", .9), w, h};
+  } finally { URL.revokeObjectURL(url); }
+}
+let setTmp = {};
+function openSettings(){
+  setTmp = {logo: db.logo || null, accent: db.accent || "hitam"};
+  $("#set_store").value = db.store;
+  drawSetLogo();
+  $("#set_acc").innerHTML = Object.keys(ACC_LABEL).map(k => { const a = ACCENTS[k]; const bg = a ? `linear-gradient(180deg,${a[0]},${a[2]})` : "linear-gradient(180deg,#454b66,#11131d)";
+    return `<button type="button" class="sw" data-acc="${k}" aria-pressed="${k===setTmp.accent}" style="background:${bg}" title="${ACC_LABEL[k]}" aria-label="${ACC_LABEL[k]}"></button>`; }).join("");
+  $("#setDlg").showModal();
+}
+function drawSetLogo(){ const L = setTmp.logo; $("#set_logoPrev").innerHTML = L ? `<img src="${L.src}" alt="Logo toko">` : "Belum ada logo"; $("#set_logoDel").hidden = !L; }
+
 function render(){
-  $("#storeName").value = db.store;
+  applyBrand();
+  $("#storeName").value = db.store; $("#storeName").style.width = Math.min(26, Math.max(8, db.store.length + 2)) + "ch";
   const ini = db.store.trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase() || "T";
-  $("#logo").textContent = ini[0]; $("#avatar").textContent = ini;
+  if (db.logo) { $("#logo").classList.add("has-img"); $("#logo").innerHTML = `<img src="${db.logo.src}" alt="">`; }
+  else { $("#logo").classList.remove("has-img"); $("#logo").textContent = ini[0]; }
+  $("#avatar").textContent = ini;
+  if (DEMO) $("#demoText").innerHTML = "Ini <b>halaman demo</b>. Silakan coba semua fitur: tambah pesanan, cetak invoice, ekspor Excel, ganti logo dan warna. Data demo kembali seperti semula setiap kali halaman dibuka. <a href=\"promo/\" style=\"font-weight:600;color:inherit\">Lihat paket &amp; harga →</a>";
+  $("#clearDemo").style.display = DEMO ? "none" : "";
   $("#cntProses").textContent = db.orders.filter(o=>o.st==="proses").length;
   fillMonthSelects();
   $$(".view").forEach(v => v.hidden = v.id !== "v-"+state.view);
@@ -815,15 +885,19 @@ function docData(o){
 function Doc(w){ const ops = []; return { w, h: 0, ops,
   text(x, y, str, s=10, o={}){ ops.push({t:"text", x, y, str: clean(str), s, b: !!o.b, c: o.c || INK, al: o.al || "l"}); },
   rect(x, y, w, h, o={}){ ops.push({t:"rect", x, y, w, h, fill: o.fill, stroke: o.stroke, lw: o.lw || 1, r: o.r || 0}); },
-  line(x1, y1, x2, y2, o={}){ ops.push({t:"line", x1, y1, x2, y2, c: o.c || LINE, lw: o.lw || 1, dash: o.dash}); } }; }
+  line(x1, y1, x2, y2, o={}){ ops.push({t:"line", x1, y1, x2, y2, c: o.c || LINE, lw: o.lw || 1, dash: o.dash}); },
+  img(x, y, w, h){ ops.push({t:"img", x, y, w, h}); } }; }
 
 function buildInvoice(o){
   const D = docData(o), W = 595, H = 842, M = 48, d = Doc(W); d.h = H;
   // header
-  d.text(M, 66, D.store, 20, {b:1});
+  const lg = logoFit(110, 52), LX = lg ? M + lg.w + 14 : M;
+  if (lg) d.img(M, 40 + (52 - lg.h)/2, lg.w, lg.h);
+  d.text(LX, 66, D.store, 20, {b:1});
   let ly = 84;
-  for (const l of wrap(D.inv.addr || "", 9.5, false, 270)) if (l) { d.text(M, ly, l, 9.5, {c:GREY}); ly += 13; }
-  if (D.inv.phone) { d.text(M, ly, "Telp/WA: " + D.inv.phone, 9.5, {c:GREY}); ly += 13; }
+  for (const l of wrap(D.inv.addr || "", 9.5, false, lg ? 230 : 270)) if (l) { d.text(LX, ly, l, 9.5, {c:GREY}); ly += 13; }
+  if (D.inv.phone) { d.text(LX, ly, "Telp/WA: " + D.inv.phone, 9.5, {c:GREY}); ly += 13; }
+  if (lg) ly = Math.max(ly, 40 + 52 + 6);
   d.text(W-M, 68, "INVOICE", 26, {b:1, al:"r"});
   d.text(W-M, 88, "No. " + o.id, 10, {al:"r"});
   d.text(W-M, 102, "Tanggal: " + fmtDate(o.d), 10, {al:"r", c:GREY});
@@ -839,7 +913,7 @@ function buildInvoice(o){
   y += 56;
   // table
   const cNo = M+12, cName = M+38, cQty = W-M-205, cPrice = W-M-112, cSub = W-M-12, nameW = cQty - 40 - cName;
-  d.rect(M, y, W-2*M, 26, {fill:INK, r:5});
+  d.rect(M, y, W-2*M, 26, {fill:accDoc(), r:5});
   [["No",cNo,"l"],["Barang",cName,"l"],["Jml",cQty,"r"],["Harga",cPrice,"r"],["Subtotal",cSub,"r"]].forEach(([t,x,al]) => d.text(x, y+17, t, 9.5, {b:1, c:"#ffffff", al}));
   y += 26;
   D.items.forEach((it, i) => {
@@ -859,7 +933,7 @@ function buildInvoice(o){
   ty += 17;
   d.text(W-M-220, ty, "Jumlah barang", 10, {c:GREY}); d.text(cSub, ty, fmt(D.u) + " pcs", 10, {al:"r"});
   ty += 12;
-  d.rect(W-M-232, ty, 232, 36, {fill:INK, r:7});
+  d.rect(W-M-232, ty, 232, 36, {fill:accDoc(), r:7});
   d.text(W-M-220, ty+23, "TOTAL", 11, {b:1, c:"#ffffff"});
   d.text(cSub, ty+24, rp(D.tot), 15, {b:1, c:"#ffffff", al:"r"});
   ty += 36;
@@ -890,7 +964,9 @@ function buildKuitansi(o){
   const D = docData(o), W = 595, H = 380, M = 34, d = Doc(W); d.h = H;
   d.rect(16, 16, W-32, H-32, {stroke:INK, lw:1.4, r:6});
   d.rect(21, 21, W-42, H-42, {stroke:"#9a9a96", lw:0.5, r:4});
-  d.text(M+6, 62, "KUITANSI", 24, {b:1});
+  const lgk = logoFit(80, 40);
+  if (lgk) d.img(M+6, 30 + (40 - lgk.h)/2, lgk.w, lgk.h);
+  d.text(M+6 + (lgk ? lgk.w + 12 : 0), 62, "KUITANSI", 24, {b:1});
   d.text(W-M-6, 52, "No. " + o.id, 11, {b:1, al:"r"});
   d.text(W-M-6, 67, D.store + (D.inv.phone ? " · " + D.inv.phone : ""), 9, {al:"r", c:GREY});
   d.line(M+6, 82, W-M-6, 82, {c:INK, lw:1});
@@ -909,7 +985,7 @@ function buildKuitansi(o){
   pl.forEach((l,k) => d.text(vx, y+k*14, l, 10.5));
   // amount + signature
   const ay = H - 108;
-  d.rect(lx, ay, 210, 44, {fill:INK, r:7});
+  d.rect(lx, ay, 210, 44, {fill:accDoc(), r:7});
   d.text(lx+14, ay+29, rp(D.tot), 19, {b:1, c:"#ffffff"});
   const sbw = tw(D.st.t, 9.5, true) + 20;
   d.rect(lx, ay+52, sbw, 20, {fill:D.st.bg, r:10});
@@ -925,6 +1001,8 @@ function buildKuitansi(o){
 function buildStruk(o){
   const D = docData(o), W = 226, M = 14, cx = W/2, d = Doc(W), dash = [2.5, 2];
   let y = 30;
+  const lgs = logoFit(90, 44);
+  if (lgs) { d.img(cx - lgs.w/2, 14, lgs.w, lgs.h); y = 14 + lgs.h + 18; }
   for (const l of wrap(D.store, 13, true, W-2*M)) { d.text(cx, y, l, 13, {b:1, al:"c"}); y += 15; }
   for (const l of wrap(D.inv.addr || "", 8, false, W-2*M)) if (l) { d.text(cx, y, l, 8, {al:"c", c:GREY}); y += 10; }
   if (D.inv.phone) { d.text(cx, y, "Telp/WA " + D.inv.phone, 8, {al:"c", c:GREY}); y += 10; }
@@ -956,6 +1034,7 @@ function toCanvas(doc, scale){
   for (const op of doc.ops) {
     if (op.t === "rect") { g.beginPath(); if (op.r && g.roundRect) g.roundRect(op.x, op.y, op.w, op.h, op.r); else g.rect(op.x, op.y, op.w, op.h);
       if (op.fill) { g.fillStyle = op.fill; g.fill(); } if (op.stroke) { g.strokeStyle = op.stroke; g.lineWidth = op.lw; g.stroke(); } }
+    else if (op.t === "img") { if (LOGO_IMG.complete && LOGO_IMG.naturalWidth) g.drawImage(LOGO_IMG, op.x, op.y, op.w, op.h); }
     else if (op.t === "line") { g.beginPath(); g.setLineDash(op.dash || []); g.strokeStyle = op.c; g.lineWidth = op.lw; g.moveTo(op.x1, op.y1); g.lineTo(op.x2, op.y2); g.stroke(); g.setLineDash([]); }
     else { g.font = `${op.b ? "bold " : ""}${op.s}px Helvetica, Arial, "Liberation Sans", sans-serif`; g.fillStyle = op.c; g.fillText(op.str, alX(op), op.y); }
   }
@@ -969,18 +1048,22 @@ function toPdf(doc){
   for (const op of doc.ops) {
     if (op.t === "rect") { const p = rr(op.x, op.y, op.w, op.h, op.r);
       if (op.fill) s += `${col(op.fill)} rg ${p} f\n`; if (op.stroke) s += `${col(op.stroke)} RG ${n(op.lw)} w ${p} S\n`; }
+    else if (op.t === "img") { if (db.logo) s += `q ${n(op.w)} 0 0 ${n(op.h)} ${n(op.x)} ${n(H-op.y-op.h)} cm /Im1 Do Q\n`; }
     else if (op.t === "line") s += `${col(op.c)} RG ${n(op.lw)} w ${op.dash ? `[${op.dash.join(" ")}] 0 d` : "[] 0 d"} ${n(op.x1)} ${n(H-op.y1)} m ${n(op.x2)} ${n(H-op.y2)} l S\n`;
     else s += `BT /${op.b ? "F2" : "F1"} ${op.s} Tf ${col(op.c)} rg 1 0 0 1 ${n(alX(op))} ${n(H-op.y)} Tm (${op.str.replace(/[\\()]/g, m => "\\" + m)}) Tj ET\n`;
   }
+  const hasImg = !!db.logo && doc.ops.some(op => op.t === "img");
   const objs = [
     "<< /Type /Catalog /Pages 2 0 R >>",
     "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(doc.w)} ${n(H)}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>`,
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(doc.w)} ${n(H)}] /Resources << /Font << /F1 5 0 R /F2 6 0 R >>${hasImg ? " /XObject << /Im1 8 0 R >>" : ""} >> /Contents 4 0 R >>`,
     `<< /Length ${s.length} >>\nstream\n${s}endstream`,
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
     "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
     `<< /Producer (Dashboard Jualan) /Title (${clean(doc.title || "Dokumen").replace(/[\\()]/g, m => "\\" + m)}) >>`
   ];
+  if (hasImg) { const jb = atob(db.logo.src.split(",")[1]);
+    objs.push(`<< /Type /XObject /Subtype /Image /Width ${db.logo.w} /Height ${db.logo.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jb.length} >>\nstream\n${jb}\nendstream`); }
   let out = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n"; const offs = [];
   objs.forEach((o, i) => { offs.push(out.length); out += `${i+1} 0 obj\n${o}\nendobj\n`; });
   const xref = out.length;
@@ -1038,6 +1121,22 @@ $("#restoreFile").onchange = async e => {
     alert("Data berhasil dipulihkan.");
   } catch(err) { alert("File ini bukan file cadangan dashboard yang valid."); }
 };
+
+/* ---------- Settings dialog ---------- */
+$("#setBtn").onclick = openSettings;
+$("#setCancel").onclick = () => $("#setDlg").close();
+$("#set_logoPick").onclick = () => $("#set_logoFile").click();
+$("#set_logoDel").onclick = () => { setTmp.logo = null; drawSetLogo(); };
+$("#set_logoFile").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { setTmp.logo = await fileToLogo(f); drawSetLogo(); } catch(err) { alert("Gambar tidak bisa dibaca. Coba file JPG atau PNG."); } };
+$("#set_acc").onclick = e => { const b = e.target.closest("[data-acc]"); if (!b) return; setTmp.accent = b.dataset.acc;
+  $$("#set_acc .sw").forEach(x => x.setAttribute("aria-pressed", x === b)); };
+$("#setForm").addEventListener("submit", () => {
+  db.store = $("#set_store").value.trim() || "Toko Saya";
+  if (setTmp.logo) db.logo = setTmp.logo; else delete db.logo;
+  if (setTmp.accent && setTmp.accent !== "hitam") db.accent = setTmp.accent; else delete db.accent;
+  save(); render();
+});
 
 /* ---------- Events ---------- */
 $$("nav button").forEach(b => b.onclick = () => go(b.dataset.view));
@@ -1214,9 +1313,9 @@ $("#exportXlsx").onclick = exportXlsx; $("#exportCsv").onclick = exportCsv; $("#
 function setTheme(t){ document.documentElement.dataset.theme = t; localStorage.setItem(KEY+"-theme", t); }
 setTheme(localStorage.getItem(KEY+"-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 $("#sTheme").onclick = () => { setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); };
-$("#clearDemo").onclick = () => { if (confirm("Hapus data contoh? Produk contoh tetap disimpan supaya bisa langsung dipakai/diubah.")) { const prods = db.products.map(p => ({...p})); db = blank(); db.products = prods; db.target = 30000000; save(); state.month = TODAY.slice(0,7); state.year = +TODAY.slice(0,4); render(); } };
-$("#wipe").onclick = () => { if (confirm("Hapus SEMUA data (pesanan & produk)? Tidak bisa dibatalkan.")) { db = blank(); save(); render(); } };
-$("#loadDemo").onclick = () => { if (confirm("Ganti semua data dengan data contoh?")) { db = seed(); save(); state.month = TODAY.slice(0,7); render(); } };
+$("#clearDemo").onclick = () => { if (confirm("Hapus data contoh? Produk contoh tetap disimpan supaya bisa langsung dipakai/diubah.")) { const prods = db.products.map(p => ({...p})); db = keepBrand(blank(), db); db.products = prods; db.target = 30000000; save(); state.month = TODAY.slice(0,7); state.year = +TODAY.slice(0,4); render(); } };
+$("#wipe").onclick = () => { if (confirm("Hapus SEMUA data (pesanan & produk)? Tidak bisa dibatalkan.")) { db = keepBrand(blank(), db); save(); render(); } };
+$("#loadDemo").onclick = () => { if (confirm("Ganti semua data dengan data contoh?")) { db = keepBrand(seed(), db); save(); state.month = TODAY.slice(0,7); render(); } };
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => state.view === "dash" && renderRevenue(), 120); });
 
 render();
