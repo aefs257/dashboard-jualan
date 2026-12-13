@@ -9,11 +9,8 @@ Alamat: **https://app.maepmalop-photobooth.biz.id/**
 
 ## Halaman
 
-| Alamat | Isi |
-|---|---|
-| `/` | Dashboard milik toko (data asli di browser) |
-| `/?demo` atau `/demo/` | Demo untuk calon pembeli; data contoh di-reset setiap dibuka, terpisah dari data asli |
-| `/promo/` | Halaman promosi & harga. Isi nomor WhatsApp di konstanta `WA` di bagian bawah `promo/index.html` |
+Halaman promosi dan demo untuk calon pembeli ada di repo terpisah `aefs257/maepdigital`
+(https://maepdigital.my.id/). Repo ini hanya berisi dashboard milik toko.
 
 Pengaturan toko (tombol ⚙): nama toko, logo (tampil juga di invoice, kuitansi, struk) dan 8 warna aksen.
 

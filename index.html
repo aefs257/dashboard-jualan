@@ -801,7 +801,7 @@ function render(){
   if (db.logo) { $("#logo").classList.add("has-img"); $("#logo").innerHTML = `<img src="${db.logo.src}" alt="">`; }
   else { $("#logo").classList.remove("has-img"); $("#logo").textContent = ini[0]; }
   $("#avatar").textContent = ini;
-  if (DEMO) $("#demoText").innerHTML = "Ini <b>halaman demo</b>. Silakan coba semua fitur: tambah pesanan, cetak invoice, ekspor Excel, ganti logo dan warna. Data demo kembali seperti semula setiap kali halaman dibuka. <a href=\"promo/\" style=\"font-weight:600;color:inherit\">Lihat paket &amp; harga →</a>";
+  if (DEMO) $("#demoText").innerHTML = "Ini <b>halaman demo</b>. Silakan coba semua fitur: tambah pesanan, cetak invoice, ekspor Excel, ganti logo dan warna. Data demo kembali seperti semula setiap kali halaman dibuka. <a href=\"https://maepdigital.my.id/#harga\" style=\"font-weight:600;color:inherit\">Lihat paket &amp; harga →</a>";
   $("#clearDemo").style.display = DEMO ? "none" : "";
   $("#cntProses").textContent = db.orders.filter(o=>o.st==="proses").length;
   fillMonthSelects();
