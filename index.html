@@ -296,6 +296,105 @@ th{border-bottom-color:var(--line)}
   :root{--card:rgba(255,255,255,.88);--dlg:#fbfbfe}
   :root[data-theme="dark"]{--card:rgba(30,32,46,.92);--dlg:#1a1c2a}
 }
+
+/* ================= Kunci dashboard (liquid glass) ================= */
+#lock{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:24px;overflow:auto;
+  --la:#4f8ff7;--lb:#1d4ed8;--lc:#1e3a8a;font-family:inherit;color:#0f1b3d;
+  background:radial-gradient(1200px 800px at 15% 10%,color-mix(in srgb,var(--la) 30%,#fff),transparent 60%),
+             radial-gradient(1000px 800px at 90% 95%,color-mix(in srgb,var(--lb) 26%,#fff),transparent 60%),#eef3fb}
+#lock.show{display:flex}
+#lock .lk-blob{position:absolute;border-radius:50%;filter:blur(10px);opacity:.75;pointer-events:none;
+  background:radial-gradient(circle at 35% 30%,#fff 0,color-mix(in srgb,var(--la) 70%,#fff) 18%,var(--lb) 55%,var(--lc) 100%)}
+#lock .b1{width:420px;height:420px;left:-140px;top:-120px;animation:lkFloat 14s ease-in-out infinite}
+#lock .b2{width:340px;height:340px;right:-110px;bottom:-90px;animation:lkFloat 17s ease-in-out infinite reverse}
+#lock .b3{width:160px;height:160px;right:12%;top:9%;opacity:.5;animation:lkFloat 11s ease-in-out infinite}
+#lock .lk-wave{position:absolute;left:-10%;right:-10%;height:220px;pointer-events:none;opacity:.55}
+#lock .lk-wave.top{top:-40px;transform:rotate(-8deg)}
+#lock .lk-wave.bot{bottom:-60px;transform:rotate(-6deg)}
+#lock .lk-dots{position:absolute;width:110px;height:80px;background-image:radial-gradient(var(--lb) 2.2px,transparent 2.6px);background-size:22px 22px;opacity:.5;pointer-events:none}
+#lock .lk-spark{position:absolute;color:var(--lb);opacity:.8;pointer-events:none;animation:lkTwinkle 3.2s ease-in-out infinite}
+@keyframes lkFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,24px) scale(1.06)}}
+@keyframes lkTwinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.35}50%{transform:scale(1.15) rotate(20deg);opacity:.95}}
+#lock .lk-stage{position:relative;width:100%;max-width:420px;margin:auto}
+#lock .lk-ghost{position:absolute;inset:40px 0 40px 0;border-radius:40px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.7);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 30px 60px -30px rgba(30,58,138,.45)}
+#lock .lk-ghost.g1{transform:translateX(-46px) rotate(-7deg) scale(.92)}
+#lock .lk-ghost.g2{transform:translateX(46px) rotate(7deg) scale(.92)}
+#lock .lk-card{position:relative;border-radius:38px;padding:34px 30px 28px;text-align:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.38) 45%,rgba(255,255,255,.55));
+  border:1.5px solid rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -14px 30px -18px color-mix(in srgb,var(--la) 40%,transparent),0 40px 80px -30px rgba(30,58,138,.55),0 0 0 1px color-mix(in srgb,var(--la) 18%,transparent);
+  animation:lkIn .7s cubic-bezier(.2,.9,.25,1.15) both}
+#lock .lk-card:before{content:"";position:absolute;left:18px;right:40%;top:10px;height:46px;border-radius:30px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+@keyframes lkIn{from{opacity:0;transform:translateY(30px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+#lock .lk-ava{width:92px;height:92px;margin:0 auto 16px;border-radius:28px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.55));border:1.5px solid #fff;
+  box-shadow:inset 0 -8px 16px -8px color-mix(in srgb,var(--la) 45%,transparent),0 18px 34px -16px color-mix(in srgb,var(--lb) 80%,transparent);animation:lkBob 4s ease-in-out infinite}
+#lock .lk-ava img{width:100%;height:100%;object-fit:contain;background:#fff}
+#lock .lk-ava svg{width:54px;height:54px}
+@keyframes lkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#lock h2{margin:0;font-size:25px;font-weight:800;letter-spacing:-.02em;color:#0f1b3d}
+#lock .lk-sub{margin:6px 0 20px;font-size:14px;color:#4a5878;line-height:1.45}
+#lock .lk-sub b{color:#0f1b3d}
+#lock .lk-f{position:relative;display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0 16px;height:54px;border-radius:999px;
+  background:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.95);box-shadow:inset 0 2px 6px rgba(30,58,138,.08);transition:box-shadow .2s,border-color .2s,background .2s}
+#lock .lk-f:focus-within{background:rgba(255,255,255,.85);border-color:color-mix(in srgb,var(--la) 70%,#fff);box-shadow:0 0 0 4px color-mix(in srgb,var(--la) 22%,transparent),inset 0 2px 6px rgba(30,58,138,.06)}
+#lock .lk-f svg{flex:none;color:#33406a}
+#lock .lk-f input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:#0f1b3d;height:100%;padding:0}
+#lock .lk-f input::placeholder{color:#6b7896}
+#lock .lk-eye{border:0;background:transparent;color:#33406a;cursor:pointer;padding:6px;border-radius:50%;display:grid;place-items:center}
+#lock .lk-eye:hover{background:rgba(30,58,138,.08)}
+#lock .lk-meter{height:6px;border-radius:6px;background:rgba(30,58,138,.1);margin:-4px 8px 12px;overflow:hidden}
+#lock .lk-meter i{display:block;height:100%;width:0;border-radius:6px;transition:width .25s,background .25s}
+#lock .lk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 4px 16px;font-size:13px;color:#4a5878;text-align:left}
+#lock .lk-row label{display:flex;align-items:center;gap:8px;cursor:pointer}
+#lock .lk-row input{width:17px;height:17px;accent-color:var(--lb)}
+#lock .lk-link{border:0;background:none;color:var(--lb);font:inherit;font-weight:700;cursor:pointer;padding:4px;white-space:nowrap}
+#lock .lk-btn{position:relative;overflow:hidden;width:100%;height:56px;border:0;border-radius:999px;cursor:pointer;color:#fff;font:inherit;font-size:17px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--la) 85%,#fff) 0%,var(--lb) 55%,var(--lc) 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -6px 14px rgba(0,0,0,.12),0 18px 34px -14px color-mix(in srgb,var(--lb) 90%,transparent);transition:transform .15s,filter .2s}
+#lock .lk-btn:hover{filter:brightness(1.06)}
+#lock .lk-btn:active{transform:scale(.98)}
+#lock .lk-btn:disabled{cursor:wait;filter:saturate(.7)}
+#lock .lk-btn:after{content:"";position:absolute;top:-30%;bottom:-30%;width:70px;left:-120px;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:lkShine 3.6s ease-in-out infinite}
+@keyframes lkShine{0%,55%{left:-120px}100%{left:calc(100% + 60px)}}
+#lock .lk-btn .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:lkRip .7s ease-out forwards;pointer-events:none}
+@keyframes lkRip{to{transform:scale(1);opacity:0}}
+#lock .lk-btn.ghost{background:rgba(255,255,255,.55);color:#0f1b3d;border:1.5px solid rgba(255,255,255,.95);box-shadow:0 10px 24px -16px rgba(30,58,138,.5);margin-top:10px;height:50px;font-size:15px}
+#lock .lk-btn.ghost:after,#lock .lk-btn.danger:after{display:none}
+#lock .lk-btn.danger{background:linear-gradient(180deg,#f4607c,#be123c);margin-top:10px;height:50px;font-size:15px}
+#lock .lk-err{min-height:20px;margin:-4px 0 10px;font-size:13px;font-weight:700;color:#be123c}
+#lock .lk-note{margin:16px 0 0;font-size:12px;color:#5a6787;line-height:1.5}
+#lock .lk-sep{display:flex;align-items:center;gap:10px;margin:18px 0 12px;font-size:12px;color:#6b7896}
+#lock .lk-sep:before,#lock .lk-sep:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(30,58,138,.25),transparent)}
+#lock .lk-help{text-align:left;font-size:13px;color:#33406a;line-height:1.55;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:12px 14px;margin:0 0 6px}
+#lock .lk-card.shake{animation:lkShake .45s}
+@keyframes lkShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-9px)}40%,60%{transform:translateX(9px)}}
+#lock.ok .lk-card{animation:lkOut .55s cubic-bezier(.5,0,.75,0) .35s forwards}
+#lock.ok{animation:lkFade .5s ease .7s forwards}
+@keyframes lkOut{to{opacity:0;transform:scale(.9) translateY(-14px);filter:blur(6px)}}
+@keyframes lkFade{to{opacity:0}}
+#lock [hidden]{display:none!important}
+:root[data-theme="dark"] #lock{color:#e6ecff;background:radial-gradient(1200px 800px at 15% 10%,color-mix(in srgb,var(--lb) 40%,#0b1020),transparent 60%),radial-gradient(1000px 800px at 90% 95%,color-mix(in srgb,var(--lc) 55%,#0b1020),transparent 60%),#0b1020}
+:root[data-theme="dark"] #lock .lk-card{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06) 45%,rgba(255,255,255,.1));border-color:rgba(255,255,255,.28);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 40px 80px -30px rgba(0,0,0,.8)}
+:root[data-theme="dark"] #lock .lk-card:before{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0))}
+:root[data-theme="dark"] #lock h2,:root[data-theme="dark"] #lock .lk-sub b,:root[data-theme="dark"] #lock .lk-f input,:root[data-theme="dark"] #lock .lk-btn.ghost{color:#f1f5ff}
+:root[data-theme="dark"] #lock .lk-sub,:root[data-theme="dark"] #lock .lk-row,:root[data-theme="dark"] #lock .lk-note,:root[data-theme="dark"] #lock .lk-help{color:#b8c3e0}
+:root[data-theme="dark"] #lock .lk-f,:root[data-theme="dark"] #lock .lk-help,:root[data-theme="dark"] #lock .lk-btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+:root[data-theme="dark"] #lock .lk-f svg,:root[data-theme="dark"] #lock .lk-eye{color:#c9d4f2}
+:root[data-theme="dark"] #lock .lk-f input::placeholder{color:#8f9bbd}
+:root[data-theme="dark"] #lock .lk-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+:root[data-theme="dark"] #lock .lk-link{color:color-mix(in srgb,var(--la) 70%,#fff)}
+@media (prefers-reduced-motion:reduce){#lock *,#lock{animation:none!important}}
+@media (max-width:480px){#lock{padding:16px}#lock h2{font-size:22px}#lock .lk-card{padding:28px 20px 22px;border-radius:32px}#lock .lk-ghost{display:none}}
+.lockon{display:none}
+:root.has-lock .lockon{display:grid}
+.sec-box{border:1px solid var(--line,#e5e7eb);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.sec-box .btns{display:flex;gap:8px;flex-wrap:wrap}
+#lock.checking .lk-stage{visibility:hidden}
 </style>
 </head>
 <body>
@@ -309,7 +408,7 @@ th{border-bottom-color:var(--line)}
       <button data-view="products">Produk</button>
       <button data-view="customers">Pelanggan</button>
     </nav>
-    <div class="head-r"><button class="circle btnc" id="setBtn" aria-label="Pengaturan toko" title="Pengaturan toko"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><span class="circle" id="avatar" aria-hidden="true">TS</span></div>
+    <div class="head-r"><button class="circle btnc lockon" id="lockBtn" aria-label="Kunci sekarang" title="Kunci sekarang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button><button class="circle btnc" id="setBtn" aria-label="Pengaturan toko" title="Pengaturan toko"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><span class="circle" id="avatar" aria-hidden="true">TS</span></div>
   </header>
 
   <aside class="side" aria-label="Aksi cepat">
@@ -443,6 +542,7 @@ th{border-bottom-color:var(--line)}
         <small class="muted">Tampil di pojok kiri atas dan di invoice, kuitansi, serta struk.</small></div>
       <div class="f"><span>Warna aksen</span><div class="sw-row" id="set_acc" role="group" aria-label="Warna aksen"></div>
         <small class="muted">Dipakai untuk tombol, menu aktif, dan kotak total di dokumen.</small></div>
+      <div class="f" id="set_sec"><span>Keamanan</span><div class="sec-box"><small class="muted" id="secTxt"></small><div class="btns" id="secBtns"></div></div></div>
     </div>
     <div class="dlg-foot"><button type="button" class="btn ghost" id="setCancel">Batal</button><button class="btn dark" id="setSave" value="ok">Simpan</button></div>
   </form>
@@ -502,6 +602,62 @@ th{border-bottom-color:var(--line)}
     </div>
   </div>
 </dialog>
+
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lkTitle">
+  <i class="lk-blob b1"></i><i class="lk-blob b2"></i><i class="lk-blob b3"></i>
+  <svg class="lk-wave top" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C200 40 380 200 600 120S1000 40 1200 110V0H0Z" fill="var(--la)" opacity=".35"/><path d="M0 150C220 70 420 210 640 140S1020 70 1200 140V0H0Z" fill="var(--lb)" opacity=".25"/></svg>
+  <svg class="lk-wave bot" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C220 180 420 30 640 100S1020 180 1200 90V220H0Z" fill="var(--la)" opacity=".35"/><path d="M0 70C200 150 380 20 600 90S1000 160 1200 60V220H0Z" fill="var(--lb)" opacity=".22"/></svg>
+  <i class="lk-dots" style="right:6%;top:6%"></i><i class="lk-dots" style="left:5%;bottom:7%"></i>
+  <svg class="lk-spark" style="left:16%;top:22%;width:26px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>
+  <svg class="lk-spark" style="right:14%;top:44%;width:30px;animation-delay:1.2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>
+  <svg class="lk-spark" style="left:9%;bottom:24%;width:22px;animation-delay:2s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" fill="currentColor"/></svg>
+  <div class="lk-stage">
+    <div class="lk-ghost g1"></div><div class="lk-ghost g2"></div>
+    <form class="lk-card" id="lkCard" autocomplete="off" novalidate>
+      <div class="lk-ava" id="lkAva"></div>
+      <!-- Masuk -->
+      <div id="lkLogin">
+        <h2 id="lkTitle">Selamat datang kembali 👋</h2>
+        <p class="lk-sub">Masuk ke dashboard <b id="lkStore">Toko Saya</b></p>
+        <input type="text" name="username" autocomplete="username" hidden>
+        <div class="lk-f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/></svg>
+          <input id="lkPass" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" aria-label="Kata sandi">
+          <button type="button" class="lk-eye" data-eye="lkPass" aria-label="Tampilkan kata sandi"></button></div>
+        <div class="lk-err" id="lkErr" role="alert"></div>
+        <div class="lk-row"><label><input type="checkbox" id="lkStay" checked> Tetap masuk sampai tab ditutup</label><button type="button" class="lk-link" id="lkForgot">Lupa kata sandi?</button></div>
+        <button class="lk-btn" id="lkGo" type="submit">Masuk <span aria-hidden="true">→</span></button>
+        <p class="lk-note">🔒 Data penjualan di perangkat ini terenkripsi dengan kata sandimu.</p>
+      </div>
+      <!-- Buat / ganti kata sandi -->
+      <div id="lkSetup" hidden>
+        <h2 id="lkSetTitle">Kunci dashboard 🔒</h2>
+        <p class="lk-sub" id="lkSetSub">Buat kata sandi. Setiap kali dashboard dibuka, kata sandi ini diminta.</p>
+        <input type="text" name="username" autocomplete="username" hidden>
+        <div class="lk-f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
+          <input id="lkNew" type="password" placeholder="Kata sandi baru (min. 6 karakter)" autocomplete="new-password" aria-label="Kata sandi baru">
+          <button type="button" class="lk-eye" data-eye="lkNew" aria-label="Tampilkan kata sandi"></button></div>
+        <div class="lk-meter" aria-hidden="true"><i id="lkMeter"></i></div>
+        <div class="lk-f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          <input id="lkNew2" type="password" placeholder="Ulangi kata sandi" autocomplete="new-password" aria-label="Ulangi kata sandi"></div>
+        <div class="lk-err" id="lkSetErr" role="alert"></div>
+        <div class="lk-row" style="align-items:flex-start"><label style="align-items:flex-start"><input type="checkbox" id="lkAgree" style="margin-top:1px"> Saya paham: kalau kata sandi lupa, data hanya bisa dikembalikan dari file cadangan (.json).</label></div>
+        <button class="lk-btn" id="lkSetGo" type="button">Simpan kata sandi</button>
+        <button class="lk-btn ghost" id="lkSetCancel" type="button">Batal</button>
+      </div>
+      <!-- Lupa kata sandi -->
+      <div id="lkReset" hidden>
+        <h2>Lupa kata sandi? 🤔</h2>
+        <p class="lk-sub">Kata sandi tidak disimpan di mana pun, jadi tidak bisa dikirim ulang atau dilihat.</p>
+        <div class="lk-help">Pilih salah satu:<br><b>1. Pulihkan dari file cadangan</b>: data dari file <i>.json</i> terakhir dipakai, dan kata sandi dilepas.<br><b>2. Mulai dari awal</b>: semua data di perangkat ini dihapus.</div>
+        <div class="lk-err" id="lkResErr" role="alert"></div>
+        <button class="lk-btn" id="lkResFile" type="button">📂 Pulihkan dari file cadangan</button>
+        <input type="file" id="lkResInput" accept=".json,application/json" hidden>
+        <button class="lk-btn danger" id="lkResWipe" type="button">Hapus data & mulai dari awal</button>
+        <button class="lk-btn ghost" id="lkResBack" type="button">← Kembali, saya ingat</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -563,9 +719,10 @@ function seed(){
   return {store:"Toko Saya", target:45000000, products, orders, demo:true, inv:{addr:"Jl. Contoh Raya No. 12, Bandung", phone:"0812-3456-7890", pay:"Transfer BCA 1234567890 a.n. Toko Saya\nQRIS tersedia di kasir", city:"Bandung", signer:"Toko Saya"}};
 }
 function blank(){ return {store:"Toko Saya", target:30000000, products:[], orders:[], demo:false}; }
-function load(){ if (DEMO) return seed(); try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.orders)) return d; } catch(e){} return seed(); }
+const LOCK = {blob:null, key:null, salt:null, queue: Promise.resolve()};
+function load(){ if (DEMO) return seed(); try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.enc) { LOCK.blob = d; return blank(); } if (d && Array.isArray(d.orders)) return d; } catch(e){} return seed(); }
 let db = load();
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){ alert("Penyimpanan browser penuh. Ekspor Excel lalu hapus data lama."); } }
+function save(){ if (LOCK.blob && !LOCK.key) return; if (LOCK.key) { LOCK.queue = LOCK.queue.then(encSave).catch(e => console.error(e)); return; } try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e){ alert("Penyimpanan browser penuh. Ekspor Excel lalu hapus data lama."); } }
 save();
 
 const prodById = id => db.products.find(p => p.id === id);
@@ -823,6 +980,7 @@ async function fileToLogo(file){
 }
 let setTmp = {};
 function openSettings(){
+  renderSec();
   setTmp = {logo: db.logo || null, accent: db.accent || "hitam"};
   $("#set_store").value = db.store;
   drawSetLogo();
@@ -1408,6 +1566,157 @@ $("#loadDemo").onclick = () => { if (confirm("Ganti semua data dengan data conto
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => state.view === "dash" && renderRevenue(), 120); });
 
 render();
+/* ---------- Kunci dashboard: kata sandi + enkripsi data lokal (AES-GCM, PBKDF2) ---------- */
+const SK = KEY + "-sk", FACE = KEY + "-face", IDLE_MIN = 30;
+const u8ToB64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const b64ToU8 = b => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+async function deriveKey(pass, salt){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:310000, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, true, ["encrypt","decrypt"]);
+}
+async function decryptBlob(blob, key){
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv: b64ToU8(blob.iv)}, key, b64ToU8(blob.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function writeFace(){ try { localStorage.setItem(FACE, JSON.stringify({store: db.store, logo: db.logo && db.logo.src || "", accent: db.accent || ""})); } catch(e){} }
+async function encSave(){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM", iv}, LOCK.key, new TextEncoder().encode(JSON.stringify(db))));
+  const blob = {enc:1, v:1, kdf:"PBKDF2-SHA256-310000", salt: u8ToB64(LOCK.salt), iv: u8ToB64(iv), ct: u8ToB64(ct)};
+  try { localStorage.setItem(KEY, JSON.stringify(blob)); LOCK.blob = blob; writeFace(); }
+  catch(e){ alert("Penyimpanan browser penuh. Ekspor Excel lalu hapus data lama."); }
+}
+async function keepSession(key){ try { sessionStorage.setItem(SK, u8ToB64(new Uint8Array(await crypto.subtle.exportKey("raw", key)))); } catch(e){} }
+const LK = $("#lock");
+const EYE_ON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYE_OFF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.6 10.6 0 0 1 12 19c-6.5 0-10-7-10-7a18.4 18.4 0 0 1 4.1-5.1M9.9 5.2A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a18.6 18.6 0 0 1-2.2 3.2M14.1 14.1a3 3 0 0 1-4.2-4.2"/><path d="M2 2l20 20"/></svg>';
+$$("#lock [data-eye]").forEach(b => { b.innerHTML = EYE_OFF; b.onclick = () => { const i = $("#" + b.dataset.eye), show = i.type === "password"; i.type = show ? "text" : "password"; b.innerHTML = show ? EYE_ON : EYE_OFF; b.setAttribute("aria-label", show ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"); i.focus(); }; });
+function lockLook(face){
+  const a = ACCENTS[face.accent] || ["#4f8ff7","#1d4ed8","#1e3a8a"];
+  LK.style.setProperty("--la", a[0]); LK.style.setProperty("--lb", a[1]); LK.style.setProperty("--lc", a[2]);
+  $("#lkAva").innerHTML = face.logo ? `<img alt="" src="${face.logo}">`
+    : `<svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="8" r="4" fill="var(--lb)"/><path d="M2.5 20c.6-4 3.8-6.5 8-6.5 1.4 0 2.7.3 3.8.8" stroke="var(--lb)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="15" width="7.5" height="6.5" rx="1.6" fill="var(--lb)"/><path d="M16.2 15v-1.6a2 2 0 0 1 4 0V15" stroke="var(--lb)" stroke-width="1.6"/></svg>`;
+  $("#lkStore").textContent = face.store || "Toko Saya";
+  $$("#lock input[name=username]").forEach(i => i.value = face.store || "Dashboard Jualan");
+}
+function showLock(mode){
+  for (const [id, m] of [["lkLogin","login"],["lkSetup","setup"],["lkReset","reset"]]) $("#" + id).hidden = mode !== m;
+  for (const el of document.body.children) if (el !== LK) el.inert = true;
+  LK.classList.remove("ok"); LK.classList.add("show");
+  const c = $("#lkCard"); c.style.animation = "none"; c.offsetWidth; c.style.animation = "";
+  ["#lkErr","#lkSetErr","#lkResErr"].forEach(s => $(s).textContent = "");
+}
+function hideLock(anim){
+  const done = () => { LK.classList.remove("show","ok"); for (const el of document.body.children) el.inert = false; };
+  if (anim && !matchMedia("(prefers-reduced-motion: reduce)").matches) { LK.classList.add("ok"); setTimeout(done, 1250); } else done();
+}
+function ripple(btn, e){
+  const r = btn.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2, x = (e && e.clientX ? e.clientX - r.left : r.width/2) - s/2, y = (e && e.clientY ? e.clientY - r.top : r.height/2) - s/2;
+  const i = document.createElement("i"); i.className = "rip"; i.style.cssText = `width:${s}px;height:${s}px;left:${x}px;top:${y}px`; btn.appendChild(i); setTimeout(() => i.remove(), 700);
+}
+$$("#lock .lk-btn").forEach(b => b.addEventListener("pointerdown", e => ripple(b, e)));
+function shake(){ const c = $("#lkCard"); c.classList.remove("shake"); c.offsetWidth; c.classList.add("shake"); }
+function unlockWith(key, d){
+  LOCK.key = key; db = d; applyBrand(); render(); startIdle();
+}
+let fails = 0, waitUntil = 0;
+$("#lkCard").addEventListener("submit", async e => {
+  e.preventDefault(); if ($("#lkLogin").hidden) return;
+  const pass = $("#lkPass").value, err = $("#lkErr"), btn = $("#lkGo");
+  if (!pass) { err.textContent = "Masukkan kata sandi dulu."; shake(); return; }
+  if (Date.now() < waitUntil) { err.textContent = `Terlalu banyak percobaan. Coba lagi dalam ${Math.ceil((waitUntil - Date.now())/1000)} detik.`; shake(); return; }
+  btn.disabled = true; btn.innerHTML = "Memeriksa…"; err.textContent = "";
+  try {
+    const key = await deriveKey(pass, LOCK.salt), d = await decryptBlob(LOCK.blob, key);
+    btn.innerHTML = "✓ Berhasil masuk"; $("#lkPass").value = "";
+    if ($("#lkStay").checked) await keepSession(key); else sessionStorage.removeItem(SK);
+    unlockWith(key, d); hideLock(true);
+    setTimeout(() => { btn.disabled = false; btn.innerHTML = 'Masuk <span aria-hidden="true">→</span>'; }, 1300);
+  } catch(x) {
+    if (++fails >= 5) { fails = 0; waitUntil = Date.now() + 30000; }
+    err.textContent = "Kata sandi salah. Coba lagi."; shake(); $("#lkPass").select();
+    btn.disabled = false; btn.innerHTML = 'Masuk <span aria-hidden="true">→</span>';
+  }
+});
+function strength(p){ let s = 0; if (p.length >= 6) s++; if (p.length >= 10) s++; if (/[A-Z]/.test(p) && /[a-z]/.test(p)) s++; if (/\d/.test(p)) s++; if (/[^A-Za-z0-9]/.test(p)) s++; return s; }
+$("#lkNew").addEventListener("input", () => { const s = strength($("#lkNew").value), m = $("#lkMeter");
+  m.style.width = (s / 5 * 100) + "%"; m.style.background = s <= 1 ? "#ef4444" : s <= 3 ? "#f59e0b" : "#16a34a"; });
+function openSetup(change){
+  lockLook({store: db.store, logo: db.logo && db.logo.src || "", accent: db.accent || ""});
+  $("#lkSetTitle").textContent = change ? "Ganti kata sandi 🔑" : "Kunci dashboard 🔒";
+  $("#lkSetSub").textContent = change ? "Masukkan kata sandi baru. Kata sandi lama tidak berlaku lagi." : "Buat kata sandi. Setiap kali dashboard dibuka, kata sandi ini diminta, dan data di perangkat ini dienkripsi.";
+  ["#lkNew","#lkNew2"].forEach(s => { $(s).value = ""; $(s).type = "password"; }); $("#lkAgree").checked = false; $("#lkMeter").style.width = 0;
+  showLock("setup"); setTimeout(() => $("#lkNew").focus(), 300);
+}
+$("#lkSetGo").onclick = async () => {
+  const p = $("#lkNew").value, p2 = $("#lkNew2").value, err = $("#lkSetErr"), btn = $("#lkSetGo");
+  if (p.length < 6) { err.textContent = "Kata sandi minimal 6 karakter."; shake(); return; }
+  if (p !== p2) { err.textContent = "Kedua kata sandi belum sama."; shake(); return; }
+  if (!$("#lkAgree").checked) { err.textContent = "Centang dulu kotak \"Saya paham\"."; shake(); return; }
+  btn.disabled = true; btn.textContent = "Menyimpan…";
+  try {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), key = await deriveKey(p, salt);
+    await LOCK.queue; LOCK.salt = salt; LOCK.key = key; await encSave(); await keepSession(key);
+    document.documentElement.classList.add("has-lock"); startIdle();
+    btn.textContent = "✓ Tersimpan"; hideLock(true);
+  } catch(x) { err.textContent = "Gagal menyimpan. Coba lagi."; }
+  setTimeout(() => { btn.disabled = false; btn.textContent = "Simpan kata sandi"; }, 1300);
+};
+$("#lkSetCancel").onclick = () => hideLock(false);
+$("#lkForgot").onclick = () => showLock("reset");
+$("#lkResBack").onclick = () => { showLock("login"); $("#lkPass").focus(); };
+$("#lkResFile").onclick = () => $("#lkResInput").click();
+$("#lkResInput").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { const j = JSON.parse(await f.text()), d = j && j.data ? j.data : j;
+    if (!d || !Array.isArray(d.orders) || !Array.isArray(d.products)) throw 0;
+    if (!confirm(`Pulihkan data dari "${f.name}"? Data terkunci di perangkat ini diganti, dan kata sandi dilepas.`)) return;
+    localStorage.setItem(KEY, JSON.stringify(d)); localStorage.removeItem(FACE); sessionStorage.removeItem(SK); location.reload();
+  } catch(x) { $("#lkResErr").textContent = "File ini bukan file cadangan dashboard (.json)."; shake(); }
+};
+$("#lkResWipe").onclick = () => {
+  const t = prompt('Semua data di perangkat ini akan DIHAPUS dan tidak bisa dikembalikan.\nKetik HAPUS untuk melanjutkan.');
+  if ((t || "").trim().toUpperCase() !== "HAPUS") return;
+  localStorage.setItem(KEY, JSON.stringify(blank())); localStorage.removeItem(FACE); sessionStorage.removeItem(SK); location.reload();
+};
+function lockNow(){ sessionStorage.removeItem(SK); location.reload(); }
+async function removeLock(){
+  if (!confirm("Hapus kata sandi? Dashboard bisa dibuka tanpa kata sandi, dan data disimpan tanpa enkripsi.")) return;
+  await LOCK.queue; LOCK.key = null; LOCK.blob = null; LOCK.salt = null;
+  sessionStorage.removeItem(SK); localStorage.removeItem(FACE); document.documentElement.classList.remove("has-lock"); save(); renderSec();
+}
+let lastAct = Date.now(), idleT = 0;
+function startIdle(){
+  if (idleT) return;
+  ["pointerdown","keydown","scroll","touchstart"].forEach(ev => addEventListener(ev, () => lastAct = Date.now(), {passive:true, capture:true}));
+  idleT = setInterval(() => { if (LOCK.key && Date.now() - lastAct > IDLE_MIN * 60000) lockNow(); }, 20000);
+}
+function renderSec(){
+  const box = $("#set_sec"); if (!box) return; box.hidden = DEMO;
+  const on = !!LOCK.key;
+  $("#secTxt").innerHTML = on ? `🔒 Terkunci dengan kata sandi. Data di perangkat ini terenkripsi, dan dashboard terkunci otomatis setelah ${IDLE_MIN} menit tidak dipakai. File cadangan (.json) tidak terenkripsi, jadi simpan di tempat aman.`
+    : "Lindungi dashboard dengan kata sandi supaya orang lain yang memakai HP/laptop ini tidak bisa membuka data penjualanmu.";
+  $("#secBtns").innerHTML = on ? `<button type="button" class="btn ghost" data-sec="now">Kunci sekarang</button><button type="button" class="btn ghost" data-sec="chg">Ganti kata sandi</button><button type="button" class="btn ghost danger" data-sec="del">Hapus kata sandi</button>`
+    : `<button type="button" class="btn dark" data-sec="set">🔒 Pasang kata sandi</button>`;
+}
+$("#set_sec") && $("#set_sec").addEventListener("click", e => { const b = e.target.closest("[data-sec]"); if (!b) return; const a = b.dataset.sec;
+  if (a === "del") { removeLock(); return; }
+  $("#setDlg").close(); if (a === "now") lockNow(); else openSetup(a === "chg"); });
+$("#lockBtn").onclick = lockNow;
+async function lockBoot(){
+  if (DEMO || !LOCK.blob) return;
+  document.documentElement.classList.add("has-lock");
+  let face = {}; try { face = JSON.parse(localStorage.getItem(FACE)) || {}; } catch(e){}
+  lockLook(face);
+  try { LOCK.salt = b64ToU8(LOCK.blob.salt); } catch(e){}
+  const sk = sessionStorage.getItem(SK);
+  if (sk) { LK.classList.add("show","checking");
+    try { const key = await crypto.subtle.importKey("raw", b64ToU8(sk), {name:"AES-GCM"}, true, ["encrypt","decrypt"]);
+      const d = await decryptBlob(LOCK.blob, key); LK.classList.remove("show","checking"); unlockWith(key, d); return; }
+    catch(e){ sessionStorage.removeItem(SK); LK.classList.remove("checking"); } }
+  showLock("login"); setTimeout(() => $("#lkPass").focus(), 400);
+}
+lockBoot();
 </script>
 </body>
 </html>
